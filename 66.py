@@ -14,6 +14,7 @@ def paradi_top():
         print("Top 5 spēlētāji:")
         for rinda in top:
             print(rinda[0], "-", rinda[1], "punkti")
+        print("Vidējais punktu skaits:", sum(int(rinda[1]) for rinda in top) / len(top))
 
 def ielade_jautajumus():
     with open("66-jautajumi.json", "r") as jautajumi:
@@ -22,16 +23,28 @@ ielade_jautajumus()
 
 def spele_quiz(teksts, vards):
     punkti = 0
-    jautajums = random.sample(teksts, 5)
+    streaks = False
+    Izaicniājums = int(input("Cik jautājumus vēlies atbildēt? (1-20): "))
+    jautajums = random.sample(teksts, Izaicniājums)
     for jaut in jautajums:
         print(jaut["teksts"])
         print(jaut["varianti"])
         atbilde = int(input("Ievadi kadu no dotajiem variantiem: "))
-        if atbilde == jaut["pareizais"]:
-            print("Pareizi!")
-            punkti += 1
+        if atbilde-1 == jaut["pareizais"]:
+            if streaks == True:
+                print("Pareizi! Ieguvi arī bonus punktu par atkartotu pareizo atbildi!")
+                punkti += 2
+            else:
+                print("Pareizi!")
+                punkti += 1
+            streaks = True
         else:
-            print("Nepareizi! Pareizā atbilde ir:", jaut["pareizais"])
+            if streaks == True:
+                print("Nepareizi! Tomer to saglaba savus tagadējos punktus!")
+            else:
+                print("Nepareizi!")
+                punkti -= 1
+            streaks = False
     print(vards, "ir ieguvis", punkti, "punkti!")
     saglaba_punktus(vards, punkti)
     paradi_top()
