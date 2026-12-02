@@ -1,1 +1,12 @@
-
+[
+  {"teksts": "Cik ir 2+8?", "varianti": ["(0) 10","(1) 2","(2) 11"], "pareizais": 0},
+  {"teksts": "Cik ir 9/3?", "varianti": ["(0) 3","(1) 2","(2) 9"], "pareizais": 0},
+  {"teksts": "Cik ir 3! ?", "varianti": ["(0) 9","(1) 6","(2) 3"], "pareizais": 1},
+  {"teksts": "Cik ir 2(2+2)?", "varianti": ["(0) 6","(1) 4","(2) 8"], "pareizais": 2},
+  {"teksts": "Cik ir 3^2?", "varianti": ["(0) -9","(1) 9","(2) 8"], "pareizais": 1},
+  {"teksts": "Cik ir 1+3+6?", "varianti": ["(0) 10","(1) 11","(2) 9"], "pareizais": 0},
+  {"teksts": "Cik ir 3*3/3?", "varianti": ["(0) 3","(1) 6","(2) 9"], "pareizais": 0},
+  {"teksts": "Cik ir 8/2?", "varianti": ["(0) 3","(1) 4","(2) 5"], "pareizais": 1},
+  {"teksts": "Cik ir 24*0?", "varianti": ["(0) 24","(1) 4","(2) 0"], "pareizais": 2},
+  {"teksts": "Cik ir 4-5?", "varianti": ["(0) 9","(1) -1","(2) -2"], "pareizais": 1}
+]
